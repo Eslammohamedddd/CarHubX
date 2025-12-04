@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+
+  <style>
+
+     
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: white;
+}
+
+/* Navbar Container */
+.content{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    margin-top: 9px;
+    border: 3px #e0cfcf solid;
+    position: fixed;
+    top:30px;
+    right: 30px;
+    left: 30px;
+    background-color: white;
+    box-shadow: 0 10px 26px #968989;
+    border-radius: 8px;
+    z-index: 10;
+}
+
+/* Logo Area */
+.logos{
+    display: flex;
+    gap: 15px;
+    font-family: sans-serif;
+    align-items: center;
+}
+
+.nav ul{
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav ul li a{
+    color: black;
+    text-decoration: none;
+    font-size: 22px;
+    transition: 0.3s;
+    padding: 5px 10px;
+    animation: typing 0.6s ;
+}
+@keyframes typing{
+    100%,0%{opacity: 0;}
+    80%,60%{opacity: 1;}
+}
+
+.nav ul li a:hover{
+    color: #000000;
+    background-color: #2508a6;
+    border-radius: 5px;
+}
+
+.vid {
+    position: absolute;
+    top: 100px;
+    right: 20px;
+}
+
+.p  {
+    position: absolute;
+    top: 300px;
+    left: 35px;
+    font-size: 25px;
+}
+
+.textlogo{
+    position: absolute;
+    top: 350px;
+    left: 35px;
+    font-size: 40px;
+    font-weight: 800;
+}
+
+/* ==== سكشن الثلاث صور زي ما هو بس بزود مسافة فوق ==== */
+.three-items {
+    position: absolute;
+    top: 650px;
+    right: 25px;
+    left: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    margin-top: 120px; /* إضافة فقط */
+}
+
+.item {
+    flex: 1;
+    text-align: center;
+}
+
+.item img,
+.item video {
+    width: 100%;
+    height: 750px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.item h2 {
+    margin-top: 10px;
+    font-size: 24px;
+    font-weight: 600;
+}
+.four{
+    position: absolute;
+    top: 1600px;
+    display: flex;
+    justify-content: space-between;
+    align-items:center ;
+    margin: 50px;
+    margin-right:100px ;
+    
+}
+.h1 ,.h3{
+    margin: 100px;
+    font-family: monospace;
+}
+.h3{
+     position: absolute;
+     top: 380px;
+     right: 60px;
+     font-size: 25px;
+}
+.h1{
+    font-size: 32px;
+}
+.five{
+    position: absolute;
+    top: 2350px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    gap: 25px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 100px; /* بدل margin-right */
+}
+.btn{
+    position: absolute;
+    top: 475px;
+    left: 40px;
+    width: 180px;
+    height: 55px;
+    background-color: #0000ff;
+    color: white;
+    font-size: 22px;
+    font-weight: 500;
+    font-family:monospace;
+}
+
+.vid2{
+    margin-right: 0; 
+}
+.all{
+    position: absolute;
+    top: 3200px;
+    z-index: 1;
+}
+.all {
+    display: inline-block;
+    transition: transform 10s ease; /* مهم لتنعيم الزوم */
+    box-shadow: 0  0 25px #0032;
+}
+
+.all:hover {
+    transform: scale(1.5);
+    background-color: #002;
+}
+
+.text {
+    position: absolute;
+    top: 3890px;
+    left: 190px;
+    margin-bottom: 50px;
+    z-index: 100;
+}
+
+
+
+#name {
+    padding: 50px 0;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    position: absolute;
+    top: 4000px;
+    left: 400px;
+    align-items: center;
+}
+
+.slider {
+    position: relative;
+    width: 800px;   /* حجم السلايدر */
+    height: 550px;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.6s ease;
+}
+
+.slide {
+    min-width: 100%; 
+    position: relative;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.slide:hover img {
+    transform: scale(1.1);       /* زوم خفيف عند المرور */
+    filter: brightness(0.7);     /* تغميق */
+}
+
+.caption {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: white;
+    font-size: 20px;
+    background-color: rgba(0,0,0,0.5);
+    padding: 5px 10px;
+    border-radius: 5px;
+    z-index: 2;
+}
+
+/* الأسهم */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.4);
+    color: white;
+    border: none;
+    font-size: 30px;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    z-index: 3;
+}
+
+.prev:hover, .next:hover {
+    background-color: rgba(0,0,0,0.7);
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+
+.adds{
+    position: absolute;
+    top: 5000px;
+    left: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    
+}
+.text1{
+    position: absolute;
+    top: 400px;
+    left: 60px;
+    
+}
+
+
+
+
+  </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div class="content">
+        <div class="logos">
+            <img class="logoimg" src="logo-bmw-com-gray.svg" alt="not found">
+            <h1 class="logo">| Sheer Driving <b>Pleasure</b> </h1>
+        </div>
+
+        <div class="nav">
+            <ul>
+                <li><a href="">Home</a></li>
+                <li><a href="##">Models</a></li>
+                <li><a href="##">Digital journey</a></li>
+                <li><a href="##">Circular world</a></li>
+                <li><a href="##">Electric future </a></li>
+                <li><a href="##">Freude </a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Section outside content -->
+    <section class="set">
+        <div class="body">
+            <p class="p">inside Neua Klasse</p>
+
+            <h1 class="textlogo">
+                A Video Series with people at<br>
+                BMW shaping the Future.
+            </h1>
+            <button  class="btn" onclick="Location.href='https://www.bmw.com/en/digital-journey/inside-neue-klasse-video-series.html'">Read More ></button>
+
+            <video class="vid" src="Video/inkvp-00-teaser-hd.mp4" autoplay muted loop width="800px" height="700px"></video>
+        </div>
+    </section>
+
+    <!-- three items section -->
+    <section class="three-items">
+        <div class="item">
+   <img 
+        onclick="location.href
+    ='https://www.bmw.com/en/freude/notes.html#pwjt-15'" 
+         src="n-30-media-high2.jpg" 
+         alt="Image 1">
+    <h2>ALL New</h2>
+</div>
+
+        <div class="item">
+            <img  onclick="location.href='https://www.bmw.com/en/freude/notes.html#pwjt-14'"  src="n-28-media-high.jpg" alt="Image 2">
+            <h2>Electric lifestyle</h2>
+        </div>
+
+        <div class="item">
+            <video 
+    src="sky-00-teaser-home.mp4" 
+    autoplay 
+    muted 
+    controls 
+    loop
+    onclick="location.href='https://www.bmw.com/en/freude/notes.html'">
+</video>
+
+            <h2> The life Radeem</h2>
+        </div>
+    </section>
+
+    <section class="four">
+       
+        <video   autoplay 
+    muted 
+   
+    loop width="700px" height="800px" src="Video/exl-01-stage-hd9.mp4"></video>
+         <h1 class="h1">BECOME A BMW EXPERT</h1> <br>
+         <h3 class="h3"> > BMW EXPLAINED</h3>
+    </section>
+
+    <section class="five">
+        <div class="vid1">
+            <video src="hyx-01-stage-hd.mp4" width="100%" height="600px" 
+            autoplay
+            loop
+            muted
+            
+            ></video>
+
+            <p style="margin: 25px;">Inside Neue Klasse</p>
+            <h1 style="margin: 25px; font-size: 35px; font-family: monospace;">BMW HypersonX The invisable Art of Driving </h1>
+
+        </div>
+         
+        <div class="vid2">
+            <video src="tnk-01-stage-hd.mp4" width="100%" height="600px" 
+            autoplay
+            loop
+            muted
+          
+            ></video>
+            <p style="margin: 25px;">Inside Neue Klasse</p>
+            <h1 style="margin: 25px; font-size: 35px; font-family: monospace;">The Neue Klasse _ Seamless By Design </h1>
+        </div>
+       
+    </section>
+
+
+    <section class="six">
+         <div class="add">
+            <h1 class="text">
+                BMW There is many of Cars NEW Models from X or A Or  in the end <B>BMW</B> 
+            </h1>
+            <img  class="all" src="download2.jpg" alt="not found" width="100%">
+            
+        </div>
+
+
+    </section>
+    <section class="seven">
+
+    </section>
+     
+
+    <section id="name">
+    <div class="slider">
+        <div class="slides">
+            <div class="slide active">
+                <img src ="image4.jpg" alt="صورة 1">
+                <div class="caption">BMW M5</div>
+            </div>
+            <div class="slide">
+                <img src="image3.jpg" alt="صورة 2">
+                <div class="caption">BMW X4 </div>
+            </div>
+            
+             <div class="slide">
+                <img src="cosySec.jpg" alt="صورة 2">
+                <div class="caption">BMW M4 </div>
+            </div>
+
+             <div class="slide">
+                <img src="images1.jpg" alt="صورة 2">
+                <div class="caption">BMW X4 </div>
+            </div>
+
+             <div class="slide">
+                <img src="images (1).jpg" alt="صورة 2">
+                <div class="caption">BMW X6 </div>
+            </div>
+
+             <div class="slide">
+                <img src="image3.jpg" alt="صورة 2">
+                <div class="caption">BMW X8 </div>
+            </div>
+
+             <div class="slide">
+                <img src="images (2).jpg" alt="صورة 2">
+                <div class="caption">BMW X5 </div>
+            </div>
+
+             <div class="slide">
+                <img src="images (4).jpg" alt="صورة 2">
+                <div class="caption">BMW X2 </div>
+            </div>
+
+             <div class="slide">
+                <img src="images (5).jpg" alt="صورة 2">
+                <div class="caption">BMW M2</div>
+            </div>
+
+
+
+            </div>
+
+
+        </div>
+
+        <!-- الأسهم -->
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+    </div>
+</section>
+
+<section class="adds">
+
+    
+            
+               
+                <div class="video1">
+                    <video onclick="Location.href='https://www.bmw.com/en/freude/5-playlists-celebrating-50-years-of-the-3.html'" 
+                    src ="Video/530er-01-stage-hd.mp4" autoplay muted loop width="700px" height="600px"></video>
+                    <P class="PV" style="font-family: monospace; font-size: 25px;">INSIDE NEUE Klasse</P>
+                    <h1 class="vide1" style="font-family: monospace; font-size: 35px;">BMW IS THE BEST IN CARS WORLD</h1></h1><br><br><br><br><br><br><br><br>
+                </div>
+
+                <div class="video2">
+                    <video onclick="Location.href='https://www.bmw.com/en/digital-journey/inside-neue-klasse-bmw-panoramic-idrive.html'" 
+                    src="Video/panoramic-01-stage-hd.mp4"  width="700px" height="600px"  autoplay muted loop ></video>
+                    <P style="font-family: monospace; font-size: 25px;">soundtrack of an icons</P>
+                    <h1   style="font-family: monospace; font-size: 35px;"class="vide1">FIVE Playlists celebrating 50 years </h1><br><br><br><br><br><br><br><br>
+                </div>
+</section>
+
+
+<script>
+
+    const slides = document.querySelector('#name .slides');
+const slideCount = document.querySelectorAll('#name .slide').length;
+let index = 0;
+
+document.querySelector('#name .next').addEventListener('click', () => {
+    index++;
+    if(index >= slideCount) index = 0;
+    updateSlider();
+});
+
+document.querySelector('#name .prev').addEventListener('click', () => {
+    index--;
+    if(index < 0) index = slideCount - 1;
+    updateSlider();
+});
+
+function updateSlider() {
+    slides.style.transform = `translateX(-${index * 100}%)`;
+}
+
+</script>
+
+</body>
+</html>
